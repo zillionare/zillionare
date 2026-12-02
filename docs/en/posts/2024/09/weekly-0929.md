@@ -1,47 +1,47 @@
 ---
-title: "Arbitrage Pricing Theory in Practice: Quant Trading Cases"
+title: "APT in Practice: Engineering Factor Models for Quant Trading"
 date: 2024-09-29
 slug: en/posts/uncategory/weekly-0929
-tags: [Arbitrage Pricing Theory, Quantitative Trading, Factor Investing, Portfolio Optimization]
-excerpt: "Arbitrage pricing theory (APT) can be put into practice in quantitative trading through factor-exposure estimation, portfolio optimization under cost and capacity constraints, and A-share applications."
+tags: [Arbitrage Pricing Theory, Factor Models, Quantitative Trading, Numpy]
+excerpt: "How arbitrage pricing theory works in quant trading: factor-exposure estimation, portfolio optimization, cost constraints, A-share use cases, weekly news, and a Numpy regression tutorial."
 lang: en
 translation_of: posts/uncategory/weekly-0929
 auto_translated: true
-source_sha: 4e47cbdfea78163f5f6c61b833e8e9583acab283
+source_sha: 1998a75673ae21d28a9ed3901c7bd24192fc062a
 cover: "stamp_width: 60%"
 ---
 
-## Engineering Arbitrage Pricing Theory in Practice: Quantitative Trading Use Cases
+## Engineering Practice of Arbitrage Pricing Theory and Quantitative Trading Use Cases
 
-Arbitrage pricing theory (APT) holds that asset returns are driven linearly by multiple common factors; as long as a portfolio has no net exposure to those factors, there should be no predictable excess return. Putting APT into practice usually involves three steps:
+Arbitrage pricing theory (APT) holds that asset returns are linearly driven by multiple common factors, and that if a portfolio has no net exposure to those factors, it should not earn predictable excess returns. Putting APT into production usually involves three steps:
 
-1. **Factor-exposure estimation**: use regression and rolling windows to estimate the portfolio's exposures to style factors such as size, momentum, volatility, and sector;
-2. **Portfolio optimization**: formulate “factor-exposure constraints + return target + turnover and cost constraints” as a convex optimization problem and solve for weights;
-3. **Trading and capacity control**: execute under trading constraints and use attribution reviews to confirm that returns do not come from hidden factor exposures.
+1. **Factor-exposure estimation**: Use regression and rolling windows to estimate the portfolio's exposures to style factors such as size, momentum, volatility, and sector.
+2. **Portfolio optimization**: Formulate factor-exposure constraints, return targets, and turnover and cost constraints as a convex optimization problem to solve for weights.
+3. **Trading and capacity control**: Execute under trading constraints and use attribution reviews to confirm that returns are not coming from hidden factor exposures.
 
-In China A-shares, common use cases include market-neutral and statistical-arbitrage portfolios (using factor models to strip out beta), the pricing relationship between a basket of stocks and stock index futures, and weight optimization for multi-factor stock selection. To learn factor analysis and regression methods systematically, start with [Factor Machine Learning Course FAQ](/articles/course/factor-ml/faq/); the companion Numpy linear-regression walkthrough appears in the second half of this article.
+In China A-shares, common use cases include market-neutral and statistical arbitrage portfolios (using factor models to strip out beta), the pricing relationship between a basket of stocks and index futures, and weight optimization for multi-factor stock selection. To systematically learn factor analysis and regression methods, start with the [Factor Machine Learning course FAQ](/articles/course/factor-ml/faq/); the accompanying Numpy linear regression walkthrough appears in the second half of this article.
 
 ### This Week's Headlines
-* Big rally: the Shanghai Composite surged 12.8% this week, while the CSI 300 rose 15.7%.
+* Big rally! The Shanghai Composite surged 12.8% this week, while the CSI 300 gained 15.7%.
 * The first market-value management guideline was released, clarifying market-value management requirements for index constituents and stocks trading below book value.
-* Changjiang Securities: banks, real estate, construction, and non-bank financials may be more likely to benefit from valuation-recovery plans for below-book companies.
+* Changjiang Securities: sectors such as banks, real estate, construction, and non-bank financials may be more likely to benefit from valuation-enhancement plans for below-book companies.
 
 
-### Next Week's Highlights
+### Next Week's Watchlist
 * Monday: Caixin releases September PMI data.
-* OpenAI hosts its 2024 DevDay starting October 1.
-* Market closed Tuesday (October 1) through October 7.
+* OpenAI holds its 2024 DevDay event starting Oct 1.
+* Tuesday (Oct 1) through Oct 7: market closed.
 
 ### This Week's Picks
 
-* Series: Numpy Programming Every Quant Must Know (5)
+* Series! Numpy Programming Every Quant Must Know (5)
 
 ---
 
-* China A-shares rallied across the board this week. On the news front, the State Council Information Office held a press conference on Tuesday to brief on financial support for high-quality economic development. Pre-market RRR cuts and lower existing mortgage rates boosted market confidence; during the session, a raft of major capital-market measures was released: the CSRC is studying and drafting “Six M&A Measures,” launching an initial RMB 300 billion relending facility for share buybacks and increased holdings, and an initial RMB 500 billion swap facility for securities, fund, and insurance companies; it will support Central Huijin and other medium- and long-term capital in entering the market and is studying the creation of a stabilization fund.
+* China A-shares rallied across the board this week. On the news front, the State Council Information Office held a press conference on Tuesday to brief on financial support for high-quality economic development. Pre-market RRR cuts and reductions in existing mortgage rates boosted market confidence. During the session, capital markets released a dense series of major positive measures: the CSRC is studying and drafting the "Six M&A Measures," launching a first-phase RMB 300 billion relending facility for stock buybacks and increased holdings, a first-phase RMB 500 billion swap facility for securities, fund, and insurance companies, supporting the entry of medium- and long-term funds such as Central Huijin into the market, and studying the creation of a stabilization fund.
 <claimer>Source: East Money</claimer>
-* Cailian Press, September 28: China A-shares' first market-value management guideline was recently released, setting specific requirements for index constituents and stocks trading below book value. Industry insiders say the new policy can help undervalued quality assets re-rate; central and state-owned enterprises that trade well below book value but have stable profitability may see valuation-recovery room and investment opportunities. Other analysts say stocks that are both below book value and offer high dividend yields deserve even more attention.
-* The PBOC adjusted the rate on its 7-day reverse repo operations in the open market to 1.5%. This week it also cut the reserve requirement ratio by 0.5 percentage points.
+* Cailian Press, Sept 28: A-shares' first market-value management guideline was recently released, setting specific market-value management requirements for index constituents and stocks trading below book value. Industry insiders say the new policy helps reprice undervalued quality assets; in particular, central and state-owned enterprises that trade well below book value but have stable profitability may offer revaluation upside and investment opportunities. Other analysts say stocks that are both below book value and offer high dividend yields deserve even more attention from investors.
+* The PBOC adjusted the rate on its 7-day reverse repurchase operations in the open market to 1.5%. This week, the central bank also cut the reserve requirement ratio by 0.5 percentage points.
 
 <claimer>Source: Cailian Press</claimer>
 
@@ -56,27 +56,27 @@ Momentum and reversal are among the most important quantitative factors. There a
 
 ---
 
-In the chart above, if the two lines represent the moving-average paths of two stocks, you would clearly prefer to buy the orange one because its slope is steeper—it is rising faster.
+In the chart above, if the two lines represent the moving-average paths of two stocks, you would clearly prefer to buy the orange one: its slope is steeper, meaning it is rising faster.
 
-Human vision is powerful at pattern discovery. It is easy for us to see that the orange points have a stronger upward trend. But to let a computer know which dataset is better, we need to fit a line, find the trend line, and compare slopes. Line fitting, curve fitting, and polynomial fitting are all linear regression problems.
+Human vision is powerful at pattern discovery. We can easily see that the orange points have a stronger upward trend. But to make a computer recognize which dataset is better, we need to fit a straight line, identify the trend line, and compare slopes. Straight-line fitting, curve fitting, and polynomial fitting are all linear regression problems.
 
-In this chapter, we discuss line-fitting methods, from the most ordinary implementation to a vectorized version that is 100 times faster.
+In this chapter, we discuss straight-line fitting, moving from the most basic implementation to a vectorized version that is a hundred times faster.
 
 ## Linear Regression and Least Squares
 
-How can we find, within a pile of random numbers, the line that best captures the hidden trend? This problem has troubled scientists since the Age of Discovery.
+How do you find, among a pile of random numbers, the line that best captures the hidden trend? This problem has troubled scientists since the Age of Discovery.
 
 
-At that time, sailors needed to determine their latitude from the stars (longitude was calculated using sundials), which required accurately describing celestial motion from human observations.
+In that era, sailors had to determine latitude from the stars (longitude was calculated from solar observations), which required accurately describing celestial behavior based on human observations.
 
 ---
 
-While addressing errors in celestial observations, the Frenchman Adrien-Marie Legendre first discovered the method of least squares (1805). Gauss also proposed the method in his 1809 work *Theory of the Motion of Heavenly Bodies*. Finally, in 1829, he provided the theoretical proof that least squares gives the best linear-regression fit. This proof is known as the Gauss-Markov theorem.
+While solving error problems in celestial observations, Frenchman Adrien Marie Legendre first discovered least squares (1805). Gauss later proposed the method in his 1809 work *Theory of the Motion of Heavenly Bodies*. Finally, in 1829, he provided a theoretical proof that least squares gives the best linear regression fit. This proof is known as the Gauss-Markov theorem.
 
 !!! info
-     Legendre and Gauss fought a priority dispute over the discovery of least squares, no less fierce than the Newton-Leibniz dispute over calculus. However, when Legendre proposed least squares, it was still a conjecture; Gauss completed its theoretical proof. Legendre was a late-18th-century mathematician on par with Lagrange and Laplace; the three were known as the “three Ls” (from their surnames).
+     There was a priority dispute between Legendre and Gauss over the discovery of least squares, no less fierce than the Newton-Leibniz dispute over calculus. However, when Legendre proposed least squares, it was still a conjecture; Gauss completed the theoretical proof. Legendre was a late-18th-century mathematician ranked alongside Lagrange and Laplace, known as one of the "three Ls" (from their surnames).
 
-Line fitting (or linear regression) means finding, within a set of (x,y) points, the line that minimizes the sum of squared distances from all points to the line. In Numpy, the most common approach is to fit with `Polynomial.fit`:
+Straight-line fitting (or linear regression) means finding, among a set of (x, y) points, the line that minimizes the sum of squared distances from all points to the line. In Numpy, the most common approach is to fit with `Polynomial.fit`:
 
 ```python
 from numpy.polynomial import Polynomial
@@ -107,20 +107,20 @@ b, a = fitted.coef
 print("slope is {a:.3f}")
 ```
 
-Many tutorials use `polyfit` for polynomial regression in Numpy. But since version 1.4, we should use the classes and methods in the polynomial module. `polyfit` is considered a legacy API. Note that although polynomial was designed to replace `polyfit` and similar functions, its behavior differs significantly.
+Many tutorials use `polyfit` for polynomial regression in Numpy. But since version 1.4, we should use the classes and methods in the `polynomial` module. `polyfit` is considered a legacy interface. Note that although `polynomial` was designed as a replacement for functions such as `polyfit`, its behavior differs significantly.
 
-<!--Polynomial.fit performs least-squares line fitting. It returns a Polynomial object with a __call__ attribute: pass in x-coordinates to get the corresponding y-values.-->
+<!--Polynomial.fit是进行最小二乘法进行直线拟合的方法，它得到的是一个Polynomial对象，该对象具有__call__属性，传入x坐标就能得到对就的y-->
 
-For Polynomial.fit, note that we pass two arguments, `deg=1` and `domain=[]`.
+With `Polynomial.fit`, note that we passed two parameters: `deg=1` and `domain=[]`.
 
-We set `deg=1` because we want to fit the (x,y) point set with a straight line; set `deg=2` for a quadratic curve, and so on for higher-order curves.
+We specify `deg=1` because we want to fit the (x, y) points with a straight line; for a quadratic curve, use `deg=2`, and so on for higher-degree curves.
 
 ---
 
-`domain` is optional. Omitting it does not affect the predicted line we later obtain via fitted(x), but it does affect the slope we need (line 19). If we omit `domain = []` here, the coefficients we get will be [2.47, 4.57], far from the [0.05, 2] used to generate the data. When we specify `domain = []`, the fitted-line coefficients return to the expected [0.05, 2].
+`domain` is optional. If omitted, it does not affect the prediction line we later obtain via fitted(x), but it does affect the slope we want (line 19). If we omit `domain = []` here, the coefficients we get will be [2.47, 4.57], far from the [0.05, 2] used when generating the data. When we specify `domain = []`, the fitted line's coefficients return to the expected [0.05, 2].
 
 !!! tip
-    You can also call `fit` like this:
+    We can also call `fit` like this:
     ```python
     fitted = Polynomial.fit(x, y, deg=1, window=(min(x), max(x)))
     intercept, slope = fitted.coef
@@ -134,16 +134,17 @@ We set `deg=1` because we want to fit the (x,y) point set with a straight line; 
     print(f"slope is {slope:.3f}")
     ```
 
-    `convert` is a transformation function that shifts and scales `domain` and `window`.
-
-<!--Polynomial.fit and polyfit behave quite differently. polyfit returns coefficients, residuals, and other data; Polynomial.fit returns an object, and coefficients, residuals, etc. must be retrieved through its attributes. Second, coefficient order differs: polyfit uses descending powers, while Polynomial uses ascending powers. Third, coefficients differ: the object returned by Polynomial.fit automatically shifts and scales the domain and window to the [-1,1] interval.-->
+    convert is a transformation function that shifts and scales domain and window.
 
 
-Linear regression is a very common technique, with similar implementations in scipy, sklearn, statsmodels, and other libraries.
+<!--Polynomial.fit与polyfit在行为上有较大的不同。polyfit返回的是系数，残差等数据，Polynomial.fit返回的是一个对象，系数、残差等数据要通过这个对象的属性来进一步获取。二、系数的顺序不同。polyfit是降幂排列；Polynomial是升幂排列。三、系数不同。Polynomial.fit返回的对象，自动将作用域和窗口平移缩放到了[-1,1]区间-->
+
+
+Linear regression is a very common technique, with similar implementations in libraries such as scipy, sklearn, and statsmodels.
 
 ---
 
-As a result, computing a slope factor on prices or moving averages is technically trivial.
+For this reason, computing a slope factor from prices or moving averages is technically straightforward.
 
 But what if we need rolling linear regression? That takes a bit more skill.
 
@@ -155,7 +156,7 @@ $$
 S_i = Slope(T_{[i-win+1, i-win+2, ..., i]})
 $$
 
-The simplest implementation is a loop:
+The simplest, most direct implementation uses a loop:
 
 ```python
 from numpy.polynomial import Polynomial
@@ -192,15 +193,15 @@ for i in range(win, len(y)):
 print(S)
 ```
 
-This code computes the slope of the fitted line over the past 10 points starting from the 10th period, and plots tangent lines at turning points. These tangent lines are generated from the parameters of the fitted line.
+This code computes the slope of the fitted line over the past 10 points starting from the 10th period, and draws tangent lines at turning points of the curve. These tangents are generated from the parameters of the fitted lines.
 
 ![](https://gcore.jsdelivr.net/gh/zillionare/images@main/images/2024/05/xplussinx.jpg)
 
 ---
 
-Here we generate the curve using the equation `x + sin(x)`. You will notice that the resulting curve bears some resemblance to stock-price fluctuations. That is not surprising: stock-price fluctuations should be decomposable into a DC component plus a superposition of many sine waves. The DC component reflects the company's ability to operate as a going concern, while the sine waves reflect the traces left by various short-term speculative funds trading the stock.
+Here we generate the curve using the equation `x + sin(x)`. You will notice that the resulting curve looks somewhat like stock-price fluctuations. That is not surprising: price fluctuations can naturally be decomposed into a DC component plus a superposition of many sine waves. The DC component reflects the company's ability to continue operating, while the sine waves reflect the traces left by various short-term speculative funds operating in the stock.
 
-Back to the main thread. Now let's remove the plotting and measure how long this code takes to run:
+Back to the main topic. Now let's remove the plotting and measure how long this code takes to run:
 
 ```python
 x = np.linspace(0, 100, 100)
@@ -219,11 +220,11 @@ def moving_lsq(ts, win: int):
 %timeit moving_lsq(y, 10)
 ```
 
-90 iterations took 25 ms in total. Given that China A-shares have more than 5,000 stocks, a full calculation would take more than 2 minutes.
+Ninety loop iterations took 25 ms in total. Given that China A-shares have more than 5,000 stocks, computing all of them once would take more than 2 minutes.
 
 ---
 
-To speed this up, we need vectorization. But this time there is no magic API to call; we have to roll up our sleeves, understand the underlying math, and build our own implementation.
+To speed up this computation, we must turn to vectorization. But this time there is no magic API to call; we have to roll up our sleeves, start by understanding the underlying mathematics, and build our own implementation.
 
 ## Vectorization
 
@@ -231,13 +232,13 @@ Consider a linear regression with `m` points. For each point, we have:
 
 ![](https://gcore.jsdelivr.net/gh/zillionare/images@main/images/2024/05/linear-regression-group.jpg)
 
-If all points fall on the same line, the following matrix equation holds:
+If all points lie exactly on the same line, the following matrix equation holds:
 
 $$
 Y = A\beta + b
 $$
 
-Here $A$ is X, and $\beta$ is the coefficient vector to solve for:
+Here $A$ is X, and $\beta$ is the coefficient to solve for:
 
 $$
 \beta = {(A^TA)}^{-1}A^TY
@@ -245,7 +246,7 @@ $$
 
 ---
 
-For the derivation, see [*Python Programming and Numerical Methods: A Guide for Engineers and Scientists*](https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter16.04-Least-Squares-Regression-in-Python.html).
+For the derivation, see [Python Programming and Numerical Methods: A Guide for Engineers and Scientists](https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter16.04-Least-Squares-Regression-in-Python.html)
 
 We can verify this formula manually:
 
@@ -263,23 +264,23 @@ alpha_2 = Polynomial.fit(x, y, deg=1, domain=[]).coef[1]
 np.isclose(alpha_1, alpha_2, atol=1e-2)
 ```
 
-We solved for the slope using two methods; the results are identical under an absolute error tolerance of `1e-2`.
+We solved for the slope using two methods; the results show that, under an absolute error tolerance of 1e-2, they are the same.
 
-Note that on line 7 we use the oddly named variable `pinv`. This is because numpy.linalg has a function of the same name that computes ${(A^TA)}^{-1}A^T$.
+Note that on line 7 we used the odd variable name `pinv`. This is because numpy.linalg has a function of the same name that computes exactly ${(A^TA)}^{-1}A^T$.
 
-So far, however, we have only reproduced what Polynomial.fit does. How can we compute the fitted-line slopes for all rolling windows at once?
+So far, however, we have only replicated what Polynomial.fit does. How can we compute the fitted-line slopes for all rolling windows in one go?
 
 ---
 
-Note that we compute the slope via matrix multiplication. In Numpy, matrix multiplication is naturally vectorized. On line 7, `pinv` is a (1,10) matrix and `y` is a (10,) vector. If we can stack the `pinv` matrices for each rolling window and stack the `y` vectors into a matrix, we can compute all slopes at once with matrix multiplication.
+Note that we compute the slope through matrix multiplication. In Numpy, matrix multiplication is naturally vectorized. On line 7, `pinv` is a (1,10) matrix, while `y` is a (10,) vector. If we can stack the `pinv` matrices corresponding to each rolling window and also stack `y` into a matrix, we can compute all slopes at once via matrix multiplication.
 
-Start with `y`. When we slide over `y = np.arange(5)` with a window of 3, we effectively get this matrix:
+Let's start with `y`. When we slide over `y = np.arange(5)` with a window of 3, we actually get the following matrix:
 
 $$
 \begin{bmatrix}0&1&2\\1&2&3\\2&3&4\\\end{bmatrix}
 $$
 
-We can build this matrix using fancy indexing:
+To obtain this matrix, we can use fancy indexing:
 
 ```python
 y[
@@ -289,7 +290,7 @@ y[
 ]
 ```
 
-So to build the rolling-window matrix for y, we only need to construct this fancy-index matrix. The good news is that it is highly regular:
+Therefore, to build the matrix of y values under a rolling window, we only need to construct this fancy-index matrix. The good news is that the fancy-index matrix is highly regular:
 
 ---
 
@@ -312,7 +313,7 @@ arr_1d = np.arange(10, 20)
 extract_windows_vectorized(arr_1d, 4)
 ```
 
-If this method is hard to follow, Numpy provides a function called `as_strided` that does the job in one step and is about twice as fast as the method above:
+If this method seems hard to understand, Numpy already provides a function called `as_strided` that does exactly what we need in one step and is about twice as fast as the method above:
 
 ```python
 from numpy.lib.stride_tricks import as_strided
@@ -326,12 +327,11 @@ strides = (stride, stride)
 as_strided(y, shape, strides)
 ```
 
-The matrix `pinv` is generated from x. If the time series y is 100 periods long, x will range from 0 to 99.
+The matrix `pinv` is generated from x. If the time series y is 100 periods long, then x ranges from 0 to 99.
 
 ---
 
-where $[x0, x1, ..., x_{win-1}]$ corresponds to $[y0, y1, ..., y_{win-1}]$,
-$[x1, x2, ..., x_{win}]$ corresponds to $[y1, y2, ..., y_{win}]$, and $[x_{-win}, x_{-win+1}, ... x_{-1}]$ corresponds to $[y_{-win}, y_{-win+1}, ..., y_{-1}]$.
+Here $[x0, x1, ..., x_{win-1}]$ corresponds to $[y0, y1, ..., y_{win-1}]$, $[x1, x2, ..., x_{win}]$ corresponds to $[y1, y2, ..., y_{win}]$, and $[x_{-win}, x_{-win+1}, ... x_{-1}]$ corresponds to $[y_{-win}, y_{-win+1}, ..., y_{-1}]$.
 
 Therefore, the coefficient matrix $A$ we need to construct is:
 
@@ -340,7 +340,7 @@ A = as_strided(np.arange(len(y)), shape, strides)
 pinv = np.linalg.pinv(A)
 ```
 
-The regression that follows is the same as before:
+The regression calculation that follows is the same as before:
 
 ```python
 alpha = pinv.dot(y).sum(axis = 0)
@@ -361,11 +361,11 @@ def moving_lsq_vector(ts, win:int):
     return pinv.dot(y).sum(axis=0)
 ```
 
-This version is 100x faster than the previous version using Polynomial.fit plus a loop. As you may have guessed, 100x is roughly the number of loop iterations. That is the cost of looping.
+This version is 100 times faster than the previous one using Polynomial.fit plus a loop. You may have guessed that 100x is roughly the number of loop iterations. That is the cost of looping.
 
 ---
 
-Now, can we use this approach to speed up other calculations? Clearly yes. Suppose you want to quickly compute the 5-day average over the past 10 days for 5,000 stocks. After fetching the last 14 days of prices, you have a (5000, 14) matrix $A$. All you need to do is reshape it into a 3D matrix and multiply it by a convolution kernel:
+Now, can we use the same approach to speed up other calculations? The answer is obviously yes. Suppose you want to quickly compute the 5-day average over the past 10 days for 5,000 stocks. After obtaining the last 14 days of prices for these stocks, you form a (5000, 14) matrix $A$. Now all we need to do is reshape this matrix into a 3D array and then multiply it by a convolution kernel:
 
 ```python
 from numpy.typing import NDArray
@@ -406,25 +406,25 @@ array([[ 2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10., 11.],
        [12., 13., 14., 15., 16., 17., 18., 19., 20., 21.]])
 ```
 
-Exactly as expected—but lightning fast.
+Exactly as expected. But lightning fast.
 
-## A Digression
+## A Side Note
 
-Should a fitted trend line be used as a momentum factor? This deserves deeper discussion. The biggest problem with the slope factor is that not all time series have a clear trend. Mathematically, if the fitting residuals are large, the series has not formed a clear trend, and the slope factor should not be used. Another issue is the old problem of linear regression: a few outliers can heavily influence the fit. Should the fitted line minimize the sum of squared distances from all points, or should it make the distances for most points smaller, even if the total is not the smallest?
+Should a fitted trend line be used as a momentum factor? This is a topic worth discussing in depth. The biggest problem with a slope factor is that not every time series has a clear trend. Mathematically, if the fitting residual is large, it means the time series has not yet formed a clear trend, so the slope factor should not be used. Another issue is the old problem of linear regression: individual outliers can strongly influence the fit. Should the fitted line minimize the sum of distances from all points to the line, or should it make the distances from most points smaller (even if the total is larger than the former)?
 
 ## Conclusion
 
-We discussed how to perform linear regression (line fitting) with numpy and introduced the modern polynomial API. Then we showed how to use matrix operations to achieve vectorization.
+We discussed how to perform linear regression (straight-line fitting) with numpy and introduced the latest polynomial API. Then we showed how to use matrix operations for vectorization.
 
 ---
 
-The key idea is to use `as_strided` to add dimensions to an array, then perform matrix operations on the higher-dimensional array to vectorize the computation. We used the same idea to compute moving averages for 5,000 stocks at once. You also saw a practical example of fancy indexing. This chapter packs in many techniques and serves as a recap of earlier chapters.
+The key idea is to use `as_strided` to raise the array's dimensionality and then perform matrix operations on the higher-dimensional array to achieve vectorization. We used the same idea to compute moving averages for 5,000 stocks in one pass. You also saw a practical example of fancy indexing. This chapter contains many techniques and serves as a summary of the preceding chapters.
 
 <about/>
 
 ---
 
-## Course Launch: Factor Investing and Machine Learning Strategies
+## "Factor Investing and Machine Learning Strategies" Course Is Now Open!
 
 ![](https://gcore.jsdelivr.net/gh/zillionare/images@main/images/hot/course/factor-ml/1.png)
 
