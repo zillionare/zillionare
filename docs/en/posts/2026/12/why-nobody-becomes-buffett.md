@@ -4,10 +4,11 @@ date: 2026-12-02
 slug: en/posts/2026/12/why-nobody-becomes-buffett
 tags: [Warren Buffett, Capital Allocation, Compounding, Factor Investing]
 excerpt: "Buffett's edge was never philosophy alone: permanent capital, insurance float leverage and deferred taxes formed a capital machine few can copy. Here's what quant investors can realistically borrow — and what to skip."
+cover: "https://gcore.jsdelivr.net/gh/zillionare/imgbed2@main/images/2026/11/20261202175231621.png"
 lang: en
 translation_of: posts/2026/12/why-nobody-becomes-buffett
 auto_translated: true
-source_sha: 8d19134693b2f291ace8e90a8e153b01fb4674ed
+source_sha: 0c7c1923cc47c8d2a5c635e867ecccbff27b1e93
 ---
 
 On December 1, 2026, Warren Buffett passed away at the age of 96.
